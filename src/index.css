@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-noir;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-noir;
+  }
+
+  /* Hide the scrollbar entirely — scrolling still works (wheel / trackpad / touch) */
+  * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE / old Edge */
+  }
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent; /* Chrome / Safari / Edge */
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
